@@ -1,0 +1,29 @@
+# Template file for 'ThemeChanger'
+pkgname=ThemeChanger
+version=0.12.1
+revision=1
+short_desc="Theme changing utility for Linux, etc."
+maintainer="DataDestroyer7 <chandlerkent63@gmail.com>"
+license="GPL-2.0"
+homepage="https://github.com/ALEX11BR/ThemeChanger"
+distfiles="https://github.com/ALEX11BR/ThemeChanger/archive/refs/tags/v${version}.tar.gz"
+hostmakedepends="meson ninja pkg-config gettext gtk-update-icon-cache desktop-file-utils"
+makedepends="glib-devel python3-devel python3-gobject-devel libXcursor-devel gdk-pixbuf-devel"
+depends="python3 python3-gobject glib gtk+3"
+checksum=48ba8ab41b8989dccac8ec82cbbd76ceb1fabd03957d99f35e31b8a4d17969d1
+wrksrc="v${version}"
+
+do_build(){
+	meson build --prefix=/usr
+}
+
+do_install() {
+	DESTDIR="${DESTDIR}" ninja -C build install
+	vmkdir usr/lib/themechanger
+	for _so in "${DESTDIR}/usr/share/themechanger/themechanger/pixbuffromxcursor"*.so; do
+  	_soname="${_so##*/}"
+  	mv "${_so}" "${DESTDIR}/usr/lib/themechanger/${_soname}"
+  	ln -s "/usr/lib/themechanger/${_soname}" \
+   	"${DESTDIR}/usr/share/themechanger/themechanger/${_soname}"
+ 	done
+}
