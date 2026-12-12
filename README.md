@@ -2,6 +2,7 @@
 Installing
 ----------
 (ONLY IF YOU ARE ON A X86_64-musl SYSTEM)
+
 Create the file `/etc/xbps.d/30-ThemeChanger.conf` with the following content:
 `repository=https://github.com/DataDestroyer7/ThemeChanger-void/releases/latest/download`
 
